@@ -55,16 +55,25 @@ docker compose -f ./docker/docker-compose.yml exec hamer-dev /bin/bash
 
 ## Pretrained models
 
-Download the student checkpoints from the [DFKI cloud folder](https://cloud.dfki.de/owncloud/index.php/s/tTaTW6nXanWQ9Xy) (no login needed):
+Download the student checkpoints from Hugging Face: [ahmedtawfik/fast-hamer](https://huggingface.co/ahmedtawfik/fast-hamer).
 
-| Model | File | Size |
-|-------|------|------|
-| ConvNeXt-L, output-level KD (0.8) | `convnext_large_kd_outputs_08.zip` | 10.8 GB |
-| MobileNet-L, output-level KD (0.8) | `mobilenet_large_kd_outputs_08.zip` | 6.4 GB |
+| Model | Folder | Size |
+|-------|--------|------|
+| ConvNeXt-L, output-level KD (0.8) | `convnext_large_kd_outputs_08` | 949 MB |
+| MobileNet-L, output-level KD (0.8) | `mobilenet_large_kd_outputs_08` | 162 MB |
 
-Each zip contains the training run folder with `checkpoints/last.ckpt` and `model_config.yaml`. Keep this folder layout, because the loader looks for the config next to `checkpoints/`.
+After the installation steps above, load a model from the repository root (requires `pip install huggingface_hub`):
 
-The other zips in the folder (MobileViT-S, ResNet-50, ResNet-101) currently contain only configs and training logs, not weights.
+```python
+from huggingface_hub import snapshot_download
+from hamer.models import load_efficient_hamer
+
+path = snapshot_download("ahmedtawfik/fast-hamer")
+model, cfg = load_efficient_hamer(f"{path}/convnext_large_kd_outputs_08/checkpoints/model.ckpt")
+model.eval()
+```
+
+These are the only checkpoints still available. The weights for the other variants in the paper no longer exist.
 
 ## Project structure
 
