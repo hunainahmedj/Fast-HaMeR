@@ -53,6 +53,19 @@ docker compose -f ./docker/docker-compose.yml exec hamer-dev /bin/bash
 # then run fetch_demo_data.sh and MANO setup as above
 ```
 
+## Pretrained models
+
+Download the student checkpoints from the [DFKI cloud folder](https://cloud.dfki.de/owncloud/index.php/s/tTaTW6nXanWQ9Xy) (no login needed):
+
+| Model | File | Size |
+|-------|------|------|
+| ConvNeXt-L, output-level KD (0.8) | `convnext_large_kd_outputs_08.zip` | 10.8 GB |
+| MobileNet-L, output-level KD (0.8) | `mobilenet_large_kd_outputs_08.zip` | 6.4 GB |
+
+Each zip contains the training run folder with `checkpoints/last.ckpt` and `model_config.yaml`. Keep this folder layout, because the loader looks for the config next to `checkpoints/`.
+
+The other zips in the folder (MobileViT-S, ResNet-50, ResNet-101) currently contain only configs and training logs, not weights.
+
 ## Project structure
 
 | Entry point | Description |
